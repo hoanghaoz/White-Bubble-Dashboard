@@ -1,0 +1,55 @@
+:root {
+  --icon-muted-filter: brightness(0) invert(29.9%) sepia(100%) hue-rotate(102deg) saturate(46.2%);
+  --icon-ink-filter: brightness(0) invert(13.3%) sepia(100%) hue-rotate(105.7deg) saturate(59%);
+  --icon-accent-filter: brightness(0) invert(26.6%) sepia(100%) hue-rotate(158.5deg) saturate(171.4%);
+  --icon-action-filter: brightness(0) invert(100%);
+  --icon-danger-filter: brightness(0) invert(25.3%) sepia(100%) hue-rotate(-61.7deg) saturate(282.2%);
+  --icon-warning-filter: brightness(0) invert(29%) sepia(100%) hue-rotate(-9.4deg) saturate(234.8%);
+}
+:root[data-theme="dark"] {
+  --icon-muted-filter: brightness(0) invert(57.1%) sepia(100%) hue-rotate(169deg) saturate(44.3%);
+  --icon-ink-filter: brightness(0) invert(69%) sepia(100%) hue-rotate(174.6deg) saturate(16.9%) brightness(110.5%);
+  --icon-accent-filter: brightness(0) invert(52.6%) sepia(100%) hue-rotate(174.1deg) saturate(201%);
+  --icon-action-filter: brightness(0) invert(7.7%) sepia(100%) hue-rotate(169deg) saturate(212.4%);
+  --icon-danger-filter: brightness(0) invert(67.1%) sepia(100%) hue-rotate(-57deg) saturate(72.5%);
+  --icon-warning-filter: brightness(0) invert(69%) sepia(100%) hue-rotate(-8.1deg) saturate(52.5%) brightness(103.1%);
+}
+:root[data-accent="Cyan"] { --icon-accent-filter: brightness(0) invert(29%) sepia(100%) hue-rotate(140.2deg) saturate(191.1%); }
+:root[data-accent="Violet"] { --icon-accent-filter: brightness(0) invert(27.1%) sepia(100%) hue-rotate(-141.5deg) saturate(172.8%); }
+:root[data-theme="dark"][data-accent="Cyan"] { --icon-accent-filter: brightness(0) invert(64.6%) sepia(100%) hue-rotate(130.9deg) saturate(73.5%); }
+:root[data-theme="dark"][data-accent="Violet"] { --icon-accent-filter: brightness(0) invert(63.1%) sepia(100%) hue-rotate(-141.5deg) saturate(68.9%); }
+
+.ui-icon {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+/* Tint the SVG in place so it renders inside the button's bounds. */
+.ui-icon, .theme-icon {
+  object-fit: contain;
+  pointer-events: none;
+  filter: var(--icon-filter, var(--icon-muted-filter));
+}
+
+:where(.nav-button:hover, .sub-menu-button) > .ui-icon {
+  --icon-filter: var(--icon-ink-filter);
+}
+:is(.nav-button[aria-selected="true"], .sub-menu-button[aria-current="page"]) > .ui-icon {
+  --icon-filter: var(--icon-accent-filter);
+}
+:where(.btn-primary, .media-tile-check) > .ui-icon {
+  --icon-filter: var(--icon-action-filter);
+}
+:where(.btn-danger, .account-logout, .icon-btn.danger, [data-tone="danger"] .dialog-emblem) > .ui-icon {
+  --icon-filter: var(--icon-danger-filter);
+}
+:where(.icon-btn.warning) > .ui-icon { --icon-filter: var(--icon-warning-filter); }
+
+@media (forced-colors: active) {
+  .ui-icon, .theme-icon { filter: brightness(0); }
+}
+@media (forced-colors: active) and (prefers-color-scheme: dark) {
+  .ui-icon, .theme-icon { filter: brightness(0) invert(1); }
+}

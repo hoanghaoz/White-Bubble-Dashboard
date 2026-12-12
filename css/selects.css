@@ -1,0 +1,234 @@
+.glass-select {
+  position: relative;
+  display: block;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+/* The original select still owns the value, form rules and label association. */
+.glass-select > select.glass-select-source {
+  position: absolute;
+  inset: 0 auto auto 0;
+  inline-size: 1px;
+  block-size: 1px;
+  min-inline-size: 0;
+  min-block-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  clip-path: inset(50%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.glass-select-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 43px;
+  padding: 8px 11px 8px 12px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  background: var(--recessed-background);
+  box-shadow: var(--inset-shadow);
+  color: var(--ink);
+  font: 400 13px/1.5 var(--font-ui);
+  text-align: start;
+  cursor: pointer;
+  transition: border-color .15s, box-shadow .15s;
+
+}
+
+.glass-select-value {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.glass-select-chevron {
+  display: grid;
+  place-items: center;
+  flex: 0 0 14px;
+  block-size: 14px;
+  color: var(--muted);
+  transition: transform .15s;
+}
+
+.glass-select-chevron::before {
+  content: '';
+  inline-size: 7px;
+  block-size: 7px;
+  border-inline-end: 1.5px solid currentColor;
+  border-block-end: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.glass-select-trigger[aria-expanded=true] .glass-select-chevron { transform: rotate(180deg); }
+
+.glass-select-trigger[aria-expanded=true] {
+  border-color: var(--focus-accent);
+}
+
+.glass-select-trigger:focus-visible {
+  outline: 2px solid var(--focus-accent);
+  outline-offset: 2px;
+}
+
+.glass-select-trigger[aria-invalid=true] { border-color: var(--danger-rim); }
+.glass-select-trigger:is(:disabled,[aria-disabled=true]) { opacity: .6; cursor: default; }
+.glass-select-error { display: block; margin-block-start: 5px; color: var(--danger-ink); font-size: 12px; }
+.glass-select-error[hidden] { display: none; }
+
+.select-field { max-inline-size: 100%; }
+.select-field > label { font-size: 12px; white-space: nowrap; cursor: pointer; }
+.select-field > .glass-select { flex: 1 1 auto; }
+.select-field:has(> .glass-select)::after { display: none; }
+.select-field .glass-select-trigger {
+  min-block-size: 38px;
+  padding: 7px 9px 7px 0;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+.select-field .glass-select-trigger:is(:hover,[aria-expanded=true]) { border-color: transparent; box-shadow: none; }
+.select-field .glass-select-trigger:focus-visible { outline: none; }
+.select-field:has(.glass-select-trigger[aria-expanded=true]) {
+  border-color: var(--focus-accent);
+  box-shadow: var(--inset-shadow), 0 0 0 2px var(--focus-glow);
+}
+
+.pagination-size { display: inline-flex; align-items: center; gap: 5px; min-inline-size: 0; }
+.pagination-size > label { cursor: pointer; }
+.pagination-size > .glass-select { flex: none; min-inline-size: 3.75rem; }
+.pagination .glass-select-trigger { min-block-size: 30px; padding: 4px 7px 4px 9px; }
+.dialog-body .form-field .glass-select-trigger { min-block-size: 38px; padding-block: 8px; }
+
+.glass-select-menu {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  max-inline-size: calc(100vw - 16px);
+  max-block-size: min(22rem, calc(100dvh - 16px));
+  padding: 6px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--control-rim) transparent;
+  touch-action: pan-y;
+  border: 1px solid transparent;
+  border-radius: 15px;
+  background: var(--raised-background);
+  box-shadow: var(--overlay-shadow);
+
+  color: var(--ink);
+  font: 400 13px/1.4 var(--font-ui);
+
+}
+
+.glass-select-menu:popover-open { animation: glass-select-reveal .15s ease-out both; }
+@keyframes glass-select-reveal { from { opacity: 0; } to { opacity: 1; } }
+
+.glass-select-group + .glass-select-group {
+  margin-block-start: 5px;
+  padding-block-start: 5px;
+  border-block-start: 1px solid var(--line);
+}
+
+.glass-select-group-label {
+  padding: 5px 9px 4px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.glass-select-option {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 14px;
+  align-items: center;
+  gap: 8px;
+  min-block-size: 34px;
+  padding: 6px 9px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.glass-select-option-label { overflow-wrap: anywhere; }
+
+.glass-select-option[aria-selected=true] {
+  background: var(--recessed-face);
+  color: var(--accent);
+  font-weight: 650;
+  box-shadow: var(--inset-shadow);
+}
+
+.glass-select-option:is([data-active=true],[data-active='']):not([aria-disabled=true]) {
+  border-color: var(--focus-accent);
+  background: var(--recessed-face);
+  box-shadow: var(--inset-shadow);
+}
+
+.glass-select-option[aria-disabled=true] { color: var(--muted); cursor: default; }
+
+.glass-select-mark {
+  display: grid;
+  place-items: center;
+  inline-size: 14px;
+  block-size: 14px;
+  visibility: hidden;
+}
+
+.glass-select-option[aria-selected=true] .glass-select-mark { visibility: visible; }
+.glass-select-mark::before {
+  content: '';
+  inline-size: 10px;
+  block-size: 6px;
+  border-inline-start: 1.75px solid currentColor;
+  border-block-end: 1.75px solid currentColor;
+  transform: translateY(-1px) rotate(-45deg);
+}
+
+@media (max-width: 650px) {
+  .toolbar .select-field > .glass-select { inline-size: 0; }
+  .form-field .glass-select-trigger { font-size: 16px; }
+}
+
+@media (pointer: coarse) {
+  .glass-select-option { min-block-size: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-select-menu:popover-open { animation: none; }
+  .glass-select-trigger, .glass-select-chevron { transition: none; }
+}
+
+[data-motion=reduced] .glass-select-menu:popover-open { animation: none; }
+[data-motion=reduced] :is(.glass-select-trigger,.glass-select-chevron) { transition: none; }
+
+@media (forced-colors: active) {
+  .glass-select-menu, .glass-select-trigger { border-color: ButtonText; background: Canvas; color: CanvasText; box-shadow: none; }
+  .glass-select-chevron, .glass-select-group-label { color: CanvasText; }
+  .glass-select-trigger:focus-visible, .select-field:has(.glass-select-trigger:focus-visible) { outline: 2px solid Highlight; outline-offset: 2px; }
+  .glass-select-option[aria-selected=true] { border-color: Highlight; }
+  .glass-select-option:is([data-active=true],[data-active='']):not([aria-disabled=true]) {
+    forced-color-adjust: none;
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+    box-shadow: none;
+  }
+  .glass-select-option[aria-disabled=true] { color: GrayText; }
+}
+
+@media print {
+  .glass-select-menu { display: none !important; }
+}

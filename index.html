@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en" data-session="signed-out">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e1e5e2">
+  <meta name="description" content="A sales management dashboard template with orders, inventory, customers, purchasing and reports.">
+  <title>Daymark Supply · Sales Dashboard</title>
+  <link rel="icon" type="image/svg+xml" href="images/icons/favicon.svg">
+  <script src="js/theme.js"></script>
+  <script src="js/login.js"></script>
+  <link rel="stylesheet" href="css/icons.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/workspace.css">
+  <link rel="stylesheet" href="css/dialogs.css">
+  <link rel="stylesheet" href="css/motion.css">
+  <link rel="stylesheet" href="css/selects.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/login.css">
+  <script src="js/store.js" defer></script>
+  <script src="js/script.js" defer></script>
+  <script src="js/motion.js" defer></script>
+  <script src="js/selects.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <main class="login-screen" aria-labelledby="login-title">
+    <div class="login-card">
+      <div class="login-content">
+        <header class="login-heading">
+          <div>
+            <h1 id="login-title" tabindex="-1">Sign in</h1>
+            <p>Daymark Supply</p>
+          </div>
+          <button class="theme-toggle login-theme-toggle" id="login-theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" title="Switch to dark theme">
+            <span class="theme-icon-frame" aria-hidden="true">
+              <img class="theme-icon theme-icon-sun" src="images/icons/sun.svg" alt="">
+              <img class="theme-icon theme-icon-moon" src="images/icons/moon.svg" alt="">
+            </span>
+          </button>
+        </header>
+        <form class="login-form" id="login-form" autocomplete="off" novalidate>
+          <div class="form-field">
+            <label for="login-email">Email address</label>
+            <input id="login-email" type="email" placeholder="name@example.com" autocapitalize="none" maxlength="254" required>
+          </div>
+          <div class="form-field">
+            <label for="login-password">Password</label>
+            <div class="login-password-field">
+              <input id="login-password" type="password" maxlength="128" pattern=".*\S.*" required>
+              <button class="login-password-toggle" id="login-password-toggle" type="button" aria-label="Show password" aria-controls="login-password">Show</button>
+            </div>
+          </div>
+          <p class="login-error" id="login-error" role="alert" hidden></p>
+          <div class="login-actions">
+            <label class="login-remember">
+              <span>Remember on this browser</span>
+              <input class="switch" id="login-remember" type="checkbox" role="switch">
+            </label>
+            <button class="btn btn-primary login-submit" id="login-submit" type="submit" disabled>Sign in</button>
+          </div>
+        </form>
+        <noscript><p class="login-js-note">Turn on JavaScript to open the demo workspace.</p></noscript>
+      </div>
+    </div>
+    <p class="visually-hidden" id="login-status" role="status"></p>
+  </main>
+  <div class="login-shape" aria-hidden="true" hidden></div>
+  <div class="dashboard-shell" inert>
+    <div class="dock-position">
+      <nav class="dock" aria-label="Dashboard navigation">
+        <svg class="dock-outline" viewBox="0 0 134 720" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="dock-edge" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0"/><stop offset="1"/>
+            </linearGradient>
+            <linearGradient id="dock-face" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0"/><stop offset="1"/>
+            </linearGradient>
+            <path id="dock-contour" d="M48.5 5A45.5 45.5 0 0 1 94 50.5V504.12509780913655A32 32 0 0 1 71.9047619047619 534.5536319770846A52 52 0 0 0 71.9047619047619 633.4463680229154A32 32 0 0 1 94 663.8749021908634V669.5A45.5 45.5 0 0 1 3 669.5V50.5A45.5 45.5 0 0 1 48.5 5Z"/>
+          </defs>
+          <use id="dock-fill" href="#dock-contour"/>
+          <use href="#dock-contour" stroke="url(#dock-edge)" stroke-width="2.8"/>
+        </svg>
+        <span class="active-indicator" aria-hidden="true"></span>
+        <div class="dock-tabs" role="tablist" aria-label="Workspace" aria-orientation="vertical">
+          <div class="nav-stack">
+            <button class="nav-button" id="nav-home" type="button" role="tab" aria-label="Overview" aria-selected="true" aria-controls="workspace" tabindex="0" data-view="home" data-page-title="Dashboard">
+              <img class="ui-icon" src="images/icons/nav-home.svg" alt="">
+            </button>
+            <button class="nav-button" id="nav-sales" type="button" role="tab" aria-label="Sales" aria-selected="false" aria-controls="workspace" tabindex="-1" data-view="sales" data-page-title="Orders">
+              <img class="ui-icon" src="images/icons/nav-cart.svg" alt="">
+            </button>
+            <button class="nav-button" id="nav-catalog" type="button" role="tab" aria-label="Catalog & inventory" aria-selected="false" aria-controls="workspace" tabindex="-1" data-view="catalog" data-page-title="Products">
+              <img class="ui-icon" src="images/icons/nav-box.svg" alt="">
+            </button>
+            <button class="nav-button" id="nav-customers" type="button" role="tab" aria-label="Customers" aria-selected="false" aria-controls="workspace" tabindex="-1" data-view="customers" data-page-title="All Customers">
+              <img class="ui-icon" src="images/icons/nav-users.svg" alt="">
+            </button>
+          </div>
+          <button class="nav-button profile-button" id="nav-admin" type="button" role="tab" aria-label="Administration" aria-selected="false" aria-controls="workspace" tabindex="-1" data-view="admin" data-page-title="Team Members">
+            <img class="ui-icon" src="images/icons/nav-settings.svg" alt="">
+          </button>
+        </div>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" title="Switch to dark theme">
+          <span class="theme-icon-frame" aria-hidden="true">
+            <img class="theme-icon theme-icon-sun" src="images/icons/sun.svg" alt="">
+            <img class="theme-icon theme-icon-moon" src="images/icons/moon.svg" alt="">
+          </span>
+        </button>
+      </nav>
+    </div>
+    <main class="glass-panel" id="workspace" role="tabpanel" aria-labelledby="page-title" data-view="home">
+      <div class="panel-surface" aria-hidden="true"></div>
+      <svg class="panel-outline" aria-hidden="true" fill="none">
+        <defs>
+          <linearGradient id="panel-edge" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0"/><stop offset=".52"/><stop offset="1"/>
+          </linearGradient>
+          <path id="panel-base-contour"/>
+          <path id="panel-contour"/>
+          <path id="panel-search-fill-contour"/>
+          <clipPath id="panel-clip" clipPathUnits="userSpaceOnUse"><use href="#panel-base-contour" transform="translate(24 0)"/></clipPath>
+          <clipPath id="panel-search-clip" clipPathUnits="userSpaceOnUse"><use href="#panel-search-fill-contour" transform="translate(24 0)"/></clipPath>
+        </defs>
+        <use class="panel-lobe-fill" href="#panel-liquid-edge"/>
+        <g stroke="url(#panel-edge)" stroke-width="1.5" stroke-linecap="round">
+          <use href="#panel-contour"/>
+          <path id="panel-liquid-edge"/>
+          <path id="panel-search-recess-contour"/>
+        </g>
+      </svg>
+      <div class="panel-search-section" id="panel-search-section" aria-hidden="true" hidden>
+        <div class="panel-surface panel-search-fill"></div>
+      </div>
+      <h1 class="page-title" id="page-title" tabindex="-1"><img class="ui-icon" id="page-title-icon" src="images/icons/grid.svg" alt=""><span id="page-title-text">Dashboard</span></h1>
+      <div class="global-search" id="global-search">
+        <label class="global-search-field" for="global-search-input"><img class="ui-icon" src="images/icons/search.svg" alt=""><input id="global-search-input" type="search" placeholder="Search" aria-label="Search pages, orders, products and customers" autocomplete="off" aria-controls="global-search-results" aria-expanded="false" role="combobox" aria-autocomplete="list"><kbd aria-hidden="true">⌘ K</kbd></label>
+        <div class="global-search-results glass-popover" id="global-search-results" role="listbox" aria-label="Search results" hidden></div>
+      </div>
+      <div class="account-menu" id="account-menu">
+        <button class="account-toggle" id="account-toggle" type="button" aria-label="Account menu for Demo User" aria-haspopup="menu" aria-expanded="false" aria-controls="account-dropdown">
+          <span class="account-avatar" id="account-avatar" data-avatar-key="portrait-account" aria-hidden="true"><img src="images/people/demo-avatar.svg" alt="" width="40" height="40" decoding="async"></span>
+          <span class="account-copy"><span class="account-greeting">Welcome back</span><span class="account-name" id="account-name">Demo User</span></span>
+          <span class="account-chevron" aria-hidden="true"><img class="ui-icon" src="images/icons/chevron-down.svg" alt=""></span>
+        </button>
+        <div class="account-dropdown glass-popover" id="account-dropdown" role="menu" aria-label="Account options" hidden>
+          <button class="account-action" id="edit-profile" type="button" role="menuitem"><img class="ui-icon" src="images/icons/edit.svg" alt=""><span>Edit profile</span></button>
+          <button class="account-action account-logout" id="log-out" type="button" role="menuitem"><img class="ui-icon" src="images/icons/logout.svg" alt=""><span>Log out</span></button>
+        </div>
+      </div>
+      <button class="icon-btn mobile-submenu-toggle" id="mobile-submenu-toggle" type="button" aria-label="Page menu" aria-expanded="false" aria-controls="sub-menu">
+        <img class="ui-icon submenu-open-icon" src="images/icons/menu.svg" alt="">
+        <img class="ui-icon submenu-close-icon" src="images/icons/close.svg" alt="">
+      </button>
+      <nav class="sub-menu" id="sub-menu" aria-label="Dashboard submenu">
+        <svg class="sub-menu-outline" aria-hidden="true" fill="none">
+          <defs>
+            <linearGradient id="sub-menu-edge" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0"/><stop offset=".56"/><stop offset="1"/>
+            </linearGradient>
+            <filter id="sub-menu-inset" x="-5%" y="-3%" width="110%" height="106%" color-interpolation-filters="sRGB">
+              <feGaussianBlur in="SourceAlpha" stdDeviation="3.4" result="soft-edge"/>
+              <feOffset in="soft-edge" dx="4" dy="5" result="shade-offset"/>
+              <feComposite in="SourceAlpha" in2="shade-offset" operator="out" result="shade-mask"/>
+              <feFlood class="sub-menu-inset-shade" result="shade"/>
+              <feComposite in="shade" in2="shade-mask" operator="in" result="inner-shade"/>
+              <feOffset in="soft-edge" dx="-3" dy="-4" result="light-offset"/>
+              <feComposite in="SourceAlpha" in2="light-offset" operator="out" result="light-mask"/>
+              <feFlood class="sub-menu-inset-light" result="light"/>
+              <feComposite in="light" in2="light-mask" operator="in" result="inner-light"/>
+              <feMerge>
+                <feMergeNode in="SourceGraphic"/>
+                <feMergeNode in="inner-shade"/>
+                <feMergeNode in="inner-light"/>
+              </feMerge>
+            </filter>
+            <path id="sub-menu-static-edge"/>
+          </defs>
+          <g class="sub-menu-well" filter="url(#sub-menu-inset)">
+            <use href="#sub-menu-static-edge"/>
+            <use class="sub-menu-lobe-fill" href="#sub-menu-liquid-edge"/>
+          </g>
+          <g stroke="url(#sub-menu-edge)" stroke-width="1.35" stroke-linecap="round">
+            <use href="#sub-menu-static-edge"/>
+            <path id="sub-menu-liquid-edge"/>
+          </g>
+        </svg>
+        <div class="sub-menu-content">
+          <div class="sub-menu-items" id="sub-menu-items"></div>
+        </div>
+      </nav>
+      <section class="page-content" id="page-content" aria-label="Page content"></section>
+    </main>
+    <p class="visually-hidden" id="navigation-status" role="status" aria-live="polite"></p>
+  </div>
+  <dialog class="glass-dialog app-dialog" id="app-dialog" aria-label="Workspace action"></dialog>
+  <dialog class="glass-dialog media-dialog" id="media-dialog" aria-label="Choose images"></dialog>
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+</body>
+</html>

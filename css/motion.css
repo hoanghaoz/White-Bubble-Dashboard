@@ -1,0 +1,72 @@
+:root { --fx-ease:cubic-bezier(.2,.8,.2,1); }
+.page-content[data-page-moving] { will-change:opacity,transform; }
+.btn,.icon-btn,.sub-menu-button,.account-action { position:relative; isolation:isolate; overflow:hidden; }
+.btn,.icon-btn { transition:scale .16s var(--fx-ease),box-shadow .16s ease; }
+.btn:active:not(:disabled),.icon-btn:active:not(:disabled) { scale:.97; }
+.fx-ripple { position:absolute; z-index:-1; border-radius:50%; background:var(--highlight); pointer-events:none; }
+/* The raised surface slides between the submenu items. */
+.sub-menu-items { position:relative; }
+.sub-menu-button { z-index:1; }
+.submenu-active-pill {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  inset-inline: 0;
+  height: 46px;
+  border: 1px solid transparent;
+  border-radius: 13px;
+  pointer-events: none;
+}
+.sub-menu-items.has-moving-pill .sub-menu-button[aria-current=page] { border-color:transparent; background:transparent; box-shadow:none; }
+
+/* Each visible digit keeps the same layout and rendering at the end of its roll. */
+.fx-counter-value { user-select:none; }
+.fx-counter-digit {
+  display:inline-block;
+  clip-path:inset(0 -.2em);
+}
+.fx-counter-reel {
+  position:relative;
+  display:block;
+  transform:translate3d(0, 0%, 0);
+}
+.fx-counter-trail {
+  position:absolute;
+  inset:auto 0 100%;
+  pointer-events:none;
+  user-select:none;
+}
+.fx-counter-trail > span { display:block; block-size:1lh; }
+.fx-counter-trail > span::before { content:attr(data-digit); }
+.account-dropdown:not([hidden]) { animation:fxPopoverIn .23s var(--fx-ease) both; transform-origin:top right; }
+.global-search-results:not([hidden]) { animation:fxSearchResultsIn .23s var(--fx-ease) both; transform-origin:top center; }
+.glass-dialog[open] { animation:fxDialogIn .26s var(--fx-ease) both; }
+.glass-dialog[open]::backdrop { animation:fxBackdropIn .2s ease-out both; }
+.toast { animation:fxToastIn .26s var(--fx-ease) both; }
+@keyframes fxPopoverIn { from { opacity:0; transform:translateY(-5px) scale(.965); } to { opacity:1; transform:translateY(0) scale(1); } }
+@keyframes fxSearchResultsIn { from { opacity:0; transform:scale(.98); } to { opacity:1; transform:scale(1); } }
+@keyframes fxDialogIn { from { opacity:0; transform:translateY(7px); } to { opacity:1; transform:translateY(0); } }
+@keyframes fxBackdropIn { from { opacity:0; } to { opacity:1; } }
+@keyframes fxToastIn { from { opacity:0; transform:translateY(7px) scale(.97); } to { opacity:1; transform:translateY(0) scale(1); } }
+[data-motion=reduced] :is(.btn,.icon-btn,.chart-active-dot) { transition:none!important; }
+[data-motion=reduced] :is(.account-dropdown,.global-search-results,.glass-dialog,.toast,.skeleton),[data-motion=reduced] dialog::backdrop { animation:none!important; }
+[data-motion=reduced] .fx-ripple,[data-motion=reduced] .fx-counter-trail { display:none; }
+[data-motion=reduced] .fx-counter-reel { transform:none!important; }
+@media(prefers-reduced-motion:reduce) {
+  .btn,.icon-btn { transition:none!important; }
+  .btn,.icon-btn { translate:none!important; scale:none!important; }
+  .account-dropdown,.global-search-results,.glass-dialog,.toast,dialog::backdrop { animation:none!important; }
+  .fx-ripple,.fx-counter-trail { display:none; }
+  .fx-counter-reel { transform:none!important; }
+}
+@media print {
+  .fx-ripple,.fx-counter-trail { display:none!important; }
+  .fx-counter-reel { transform:none!important; }
+}
+
+.dock-position { z-index:4; pointer-events:none; }.dock { pointer-events:auto; }
+[data-motion=reduced] .btn,[data-motion=reduced] .icon-btn { translate:none; scale:none; }
+
+@media (forced-colors: active) {
+  .submenu-active-pill { border-color: Highlight; }
+}

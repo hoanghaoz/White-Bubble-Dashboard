@@ -1,0 +1,222 @@
+/* Keep the shell measurable while the sign-in screen is displayed. */
+:root[data-session="signed-out"] .dashboard-shell,
+:root:not([data-session="signed-in"]) :is(.glass-dialog, .toast-stack) {
+  visibility: hidden;
+}
+
+:root[data-session="signed-in"] .login-screen { display: none; }
+.page-title:focus { outline: none; }
+
+.login-screen {
+  display: grid;
+  place-items: center;
+  min-block-size: 100svh;
+  padding: clamp(14px, 3vw, 36px);
+}
+
+.login-card, .login-shape {
+  border: 1px solid transparent;
+  background: var(--raised-background);
+  box-shadow: var(--frame-shadow);
+}
+
+.login-card {
+  display: grid;
+  grid-template-areas: "form";
+  align-items: center;
+  inline-size: min(100%, 424px);
+  padding: clamp(16px, 5vw, 32px);
+  border-radius: 26px;
+}
+
+/* The shared grid area leaves room for validation messages when the form needs it. */
+.login-card::before {
+  content: "";
+  grid-area: form;
+  inline-size: 100%;
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+
+.login-content {
+  display: grid;
+  grid-area: form;
+  gap: 20px;
+  min-inline-size: 0;
+}
+
+.login-shape {
+  position: fixed;
+  z-index: 2;
+  inset: 0 auto auto 0;
+  pointer-events: none;
+}
+
+.login-shape[data-spinning] {
+  transform-style: preserve-3d;
+}
+
+.login-shape[data-spinning]::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(145deg, var(--bevel-shade), var(--edge-shade));
+  transform: translateZ(-10px);
+}
+
+.login-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.login-heading h1 {
+  margin: 0;
+  font-size: clamp(32px, 5vw, 42px);
+  font-weight: 590;
+  letter-spacing: -.065em;
+  line-height: 1.08;
+}
+
+.login-heading p { margin: 5px 0 0; color: var(--muted); font-size: 14px; line-height: 1.3; }
+.login-theme-toggle.theme-toggle { position: static; flex: 0 0 44px; inline-size: 44px; }
+
+.login-form, .login-actions { display: grid; gap: 13px; }
+.login-actions { gap: 8px; }
+.login-form .form-field input { min-block-size: 46px; padding-inline: 14px; font-size: 16px; }
+.login-password-field { position: relative; }
+.login-form .login-password-field input { padding-inline-end: 76px; }
+
+.login-password-toggle {
+  position: absolute;
+  inset: 3px 4px 3px auto;
+  min-inline-size: 66px;
+  border: 0;
+  border-radius: 8px;
+  padding: 0 8px;
+  background: transparent;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 640;
+  cursor: pointer;
+}
+
+.login-password-toggle:hover { background: var(--hover); }
+.login-screen :is(.btn, .login-password-toggle, .switch):focus-visible {
+  outline: 2px solid var(--focus-accent);
+  outline-offset: 2px;
+}
+.login-form input[aria-invalid="true"] { border-color: var(--danger-rim); }
+.login-actions .btn { min-block-size: 44px; }
+.login-actions .login-submit { font-weight: 670; }
+
+.login-remember {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-block-size: 44px;
+  padding-inline: 1px;
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.login-remember .switch { margin: 0; }
+[data-motion="reduced"] .login-remember .switch::after { transition: none; }
+
+.login-error {
+  margin: -4px 0 0;
+  color: var(--danger-ink);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.login-js-note { margin: 0; color: var(--muted); font-size: 14px; }
+
+:root:is([data-session="entering"], [data-session="leaving"]) .login-card {
+  background: transparent;
+  box-shadow: none;
+  border-color: transparent;
+}
+
+:root:is([data-session="entering"], [data-session="leaving"]) .login-content {
+  position: relative;
+  z-index: 3;
+}
+
+:root[data-session="entering"][data-login-stage="content"] .login-card {
+  visibility: hidden;
+}
+
+:root:is([data-session="entering"], [data-session="leaving"]) .glass-panel,
+:root[data-session="leaving"] .login-content,
+:root[data-login-stage="shape"] .dock-position,
+:root[data-login-stage="dock"] .dock :is(.nav-button, .theme-toggle, .active-indicator) {
+  opacity: 0;
+}
+
+.glass-panel[data-login-sweep] {
+  mask-repeat: no-repeat;
+  mask-clip: no-clip;
+}
+
+.glass-panel[data-login-sweep="left"] {
+  mask-image: linear-gradient(to right, #000 70%, transparent);
+  mask-position: -36px center;
+}
+
+.glass-panel[data-login-sweep="bottom"] {
+  mask-image: linear-gradient(to top, #000 70%, transparent);
+  mask-position: center calc(100% + 36px);
+}
+
+:root[data-login-stage] .dock :is(.nav-button, .theme-toggle) { transition: none; }
+
+:root[data-login-stage="dock"] .dock .nav-button[aria-selected="true"] {
+  transform: none;
+  color: var(--icon-color);
+  background: var(--raised-background);
+  box-shadow: var(--button-shadow);
+}
+
+:root[data-login-stage="dock"] .nav-button[aria-selected="true"]::before { opacity: 0; }
+:root:is([data-login-stage="detaching"], [data-login-stage="attaching"]) .nav-button[aria-selected="true"]::before {
+  animation: login-active-well 460ms ease-out both;
+}
+:root[data-login-stage="attaching"] .nav-button[aria-selected="true"]::before {
+  animation-direction: reverse;
+}
+
+@keyframes login-active-well {
+  0%, 35% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@media (max-width: 435px) {
+  .login-content { gap: 13px; }
+  .login-form { gap: 10px; }
+  .login-actions { gap: 7px; }
+  .login-form .form-field { gap: 5px; }
+  .login-form .form-field label { line-height: 1.25; }
+  .login-form .form-field input { min-block-size: 44px; padding-block: 8px; }
+}
+
+@media (max-width: 385px) {
+  .login-actions { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+  .login-actions .btn { padding-inline: 6px; }
+  .login-remember { gap: 6px; font-size: 12px; }
+}
+
+@media (max-width: 360px) {
+  .login-card { padding: 13px; }
+}
+
+@media (forced-colors: active) {
+  .login-card, .login-shape, .login-form .form-field input { border-color: CanvasText; }
+  .login-remember .switch { border-color: ButtonText; }
+  .login-remember .switch:checked { border-color: Highlight; }
+}
